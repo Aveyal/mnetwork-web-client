@@ -1,0 +1,26 @@
+:root {
+  --primary: #09d;
+  --secondary: #adf;
+  --new-notification-bg: #0077ff15;
+  --my-message-color: #136;
+  --header-color: #181818;
+  --header-text-color: #fff;
+  --border-color: #8896;
+  --light-border-color: #8893;
+  --text-color: #eee;
+  --text-subcolor: #ddd;
+  --selected: #07f2;
+  --body-color: #181818;
+  --body-color-translucid: #181818bb;
+  --nav-color: #222;
+  --nav-color-translucid: #222b;
+  --whites-selected: #8882;
+  --whites: #222;
+  --option-text-color: #bbb;
+  --reply-line-color: #333;
+  --default-link-bg: #0073ff3b;
+  --code-bg: #111;
+  --thread-border: #ccd;
+  --info-tag-background: #000c;
+  --info-tag-color: #fff;
+}
