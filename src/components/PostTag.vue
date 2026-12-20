@@ -259,7 +259,7 @@ async function handleCMSelect({ action }) {
     await copyAudio.play().catch(() => {})
   }
   if (action === 'copy-link') {
-    navigator.clipboard.writeText(`https://mnetwork-beta.maltion.com/threads/${props.thread_id || props.id}`)
+    navigator.clipboard.writeText(`https://mnetwork-beta.maltion.com/threads/${props.is_thread || props.is_root_post ? props.id : props.thread_id+"#"+props.id}`)
     if (session?.settings?.disableSFX) return
     copyAudio.currentTime = 0
     await copyAudio.play().catch(() => {})
