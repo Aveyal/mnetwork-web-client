@@ -66,7 +66,7 @@ const menuItems = computed(() => {
     { label: 'Go to community in a new tab', action: 'community-new-tab', icon: 'open-in-new' },
     { type: 'separator' },
     { label: 'Copy text', action: 'copy', icon: 'copy' },
-    { label: 'Copy link', action: 'copy', icon: 'link' },
+    { label: 'Copy link', action: 'copy-link', icon: 'link' },
     { label: 'See details', action: 'details', icon: 'info' },
     { label: 'Report', action: 'report', danger: true, icon: 'report' },
   ]
@@ -254,6 +254,12 @@ async function handleCMSelect({ action }) {
   }
   if (action === 'copy') {
     navigator.clipboard.writeText(props.content)
+    if (session?.settings?.disableSFX) return
+    copyAudio.currentTime = 0
+    await copyAudio.play().catch(() => {})
+  }
+  if (action === 'copy-link') {
+    navigator.clipboard.writeText(`https://mnetwork-beta.maltion.com/threads/${props.thread_id || props.id}`)
     if (session?.settings?.disableSFX) return
     copyAudio.currentTime = 0
     await copyAudio.play().catch(() => {})
