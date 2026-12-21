@@ -443,6 +443,7 @@ function openScratchRoomsMenu(event, room) {
 }
 
 onMounted(async () => {
+  switchTab(window.location.hash.slice(1))
   await initializeSession(true)
   loadedFriends.value = true
 })
