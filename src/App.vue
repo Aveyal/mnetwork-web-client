@@ -415,7 +415,9 @@ onUnmounted(() => {
       </button>
       <div class="logo-wrapper">
         <RouterLink to="/">
-          <h2 class="logo"><span>M</span>Network</h2>
+          <h2 class="logo">
+            <!--<span>M</span>Network--><img src="@/assets/xmas-logo.png" alt="MNetwork" />
+          </h2>
         </RouterLink>
       </div>
 
@@ -1050,6 +1052,11 @@ aside .ui-icon {
 
 .mobile-search .ui-icon {
   flex-shrink: 0;
+}
+
+.logo img {
+  height: 30px;
+  margin-top: 5px;
 }
 
 @media (max-width: 1340px) and (min-width: 920px) {
