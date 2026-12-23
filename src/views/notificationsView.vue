@@ -1,35 +1,88 @@
 <script setup>
 import NotificationTag from '@/components/NotificationTag.vue'
 import { session } from '@/utils/user'
-import { onMounted, ref } from 'vue'
+import { onMounted, onUnmounted, ref } from 'vue'
 import { popup } from '@/utils/popup'
 import { useI18n } from 'vue-i18n'
 const { t } = useI18n()
 
 let pushNotificationsEnabled = false
-const notifications = ref(null)
-const unread = ref(null)
+let currentPage = 0
+
+const notifications = ref([])
+const unread = ref(0)
+const loading = ref(false)
+const hasMore = ref(true)
+
+const loadMoreTrigger = ref(null)
+
+let observer = null
 
 async function getNotifications() {
-  const response = await fetch('https://api.maltion.com/beta/notifications', {
-    credentials: 'include',
-  })
-  const responseData = await response.json()
-  if (response.ok) {
-    notifications.value = responseData.notifications
-    unread.value = responseData.unread
-  } else {
-    if (responseData.detail == 'You must log in to do this action.') {
-      window.location.href = 'https://accounts.maltion.com/login?next=mnetwork'
+  if (loading.value || !hasMore.value) return
+
+  loading.value = true
+
+  try {
+    const response = await fetch(`https://api.maltion.com/beta/notifications?page=${currentPage}`, {
+      credentials: 'include',
+    })
+
+    const responseData = await response.json()
+
+    if (response.ok) {
+      notifications.value.push(...responseData.notifications)
+
+      unread.value = responseData.unread
+
+      currentPage++
+
+      hasMore.value = responseData.notifications.length > 0
     } else {
-      popup.alert('An error has occurred.', responseData.detail, { type: 'error' })
+      if (responseData.detail == 'You must log in to do this action.') {
+        window.location.href = 'https://accounts.maltion.com/login?next=mnetwork'
+      } else {
+        popup.alert('An error has occurred.', responseData.detail, {
+          type: 'error',
+        })
+      }
+
+      hasMore.value = false
     }
+  } catch (error) {
+    popup.alert('An error has occurred.', error.message, {
+      type: 'error',
+    })
+  } finally {
+    loading.value = false
   }
 }
 
 onMounted(() => {
+  observer = new IntersectionObserver(
+    (entries) => {
+      if (entries[0].isIntersecting) {
+        getNotifications()
+      }
+    },
+    {
+      root: null,
+      rootMargin: '200px',
+      threshold: 0,
+    },
+  )
+
+  if (loadMoreTrigger.value) {
+    observer.observe(loadMoreTrigger.value)
+  }
+
   getNotifications()
+
   session.notification_count = 0
+})
+
+onUnmounted(() => {
+  observer?.disconnect()
 })
 </script>
 
@@ -47,15 +100,20 @@ onMounted(() => {
       </div>
     </div>
     <div class="button-column">
-      <button class="secondary-button">{{ $t('actions.dismiss') }}</button>
-      <button class="primary-button">{{ $t('actions.subscribe') }}</button>
+      <button class="secondary-button">
+        {{ $t('actions.dismiss') }}
+      </button>
+      <button class="primary-button">
+        {{ $t('actions.subscribe') }}
+      </button>
     </div>
   </div>
   <div class="notifications-container">
-    <p v-if="notifications && notifications.length == 0">
+    <p v-if="!loading && notifications.length === 0">
       {{ $t('hint.never_received_notifications') }}
     </p>
-    <template v-for="notification in notifications" :key="notification">
+
+    <template v-for="notification in notifications" :key="notification.id">
       <NotificationTag
         :content="notification.description"
         :reference_type="notification.reference_type"
@@ -66,8 +124,13 @@ onMounted(() => {
       />
       <hr />
     </template>
+
+    <p v-if="loading">
+      {{ $t('hint.loading') }}
+    </p>
+
+    <div ref="loadMoreTrigger" class="load-more-trigger"></div>
   </div>
-  <div class="nothing"></div>
 </template>
 
 <style scoped>
@@ -137,5 +200,9 @@ p {
   mask-image: url('@/assets/notifications-off.svg');
   width: 48px;
   height: 48px;
+}
+
+.load-more-trigger {
+  height: 1px;
 }
 </style>

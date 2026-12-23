@@ -119,7 +119,7 @@ onMounted(async () => {
       <div class="options">
         <RouterLink class="primary-button" to="/new-community">
           <div class="ui-icon add-icon"></div>
-          {{ $t('action.new_community') }}
+          {{ $t('actions.new_community') }}
         </RouterLink>
       </div>
     </div>
