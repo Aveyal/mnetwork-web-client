@@ -133,16 +133,16 @@ onUnmounted(() => {
 <template>
   <div class="detail-header">
     <div class="content">
-      <h2>Home</h2>
+      <h2>{{ $t('title.home') }}</h2>
       <p>
-        Here are threads you might be interested in, based on the people and communities you follow.
+        {{ $t('hint.home') }}
       </p>
     </div>
 
     <div class="options">
       <RouterLink class="primary-button" to="new-thread">
         <div class="ui-icon add-icon"></div>
-        New thread
+        {{ $t('actions.new_thread') }}
       </RouterLink>
     </div>
   </div>

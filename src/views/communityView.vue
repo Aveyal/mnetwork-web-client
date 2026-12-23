@@ -239,12 +239,14 @@ onUnmounted(() => {
 <template>
   <div class="detail-header">
     <div class="content">
-      <h2>{{ community?.name || 'Loading...' }}</h2>
+      <h2>{{ community?.name || $t('hint.loading') }}</h2>
       <h5>
         <div class="ui-icon user-icon"></div>
         {{ community?.follows || 'Unknown' }}
         {{ community?.follows == 1 ? 'follower' : 'followers' }} •
-        <RouterLink :to="`/communities/${communityId}/settings`">View settings</RouterLink>
+        <RouterLink :to="`/communities/${communityId}/settings`">{{
+          $t('actions.view_settings')
+        }}</RouterLink>
       </h5>
     </div>
     <div class="options">
@@ -253,26 +255,32 @@ onUnmounted(() => {
         :disabled="isLoading"
         @click="toggleFollow"
       >
-        {{ isLoading ? 'Loading...' : isFollowing ? 'Following' : 'Follow' }}
+        {{
+          isLoading
+            ? $t('hint.loading')
+            : isFollowing
+              ? $t('actions.unfollow')
+              : $t('actions.follow')
+        }}
       </button>
       <RouterLink class="primary-button" :to="`/new-thread?community=${communityId}`"
         ><div class="ui-icon add-icon"></div>
-        New thread</RouterLink
+        {{ $t('actions.new_thread') }}</RouterLink
       >
     </div>
   </div>
   <div class="description">
-    <h5>Description</h5>
+    <h5>{{ $t('subtitle.description') }}</h5>
     <div v-html="renderContent(community?.description)"></div>
   </div>
   <div class="view-options">
     <div class="sorting-control">
-      <span>Sort threads by:</span>
+      <span>{{ $t('field.sort_threads') }}</span>
       <select v-model="sortBy">
-        <option value="activity">Last active</option>
-        <option value="newest">Newest</option>
-        <option value="oldest">Oldest</option>
-        <option value="likes">Most liked</option>
+        <option value="activity">{{ $t('option.last_active') }}</option>
+        <option value="newest">{{ $t('option.newest') }}</option>
+        <option value="oldest">{{ $t('option.oldest') }}</option>
+        <option value="likes">{{ $t('option.most_liked') }}</option>
       </select>
     </div>
     <div class="view-control">
@@ -280,7 +288,7 @@ onUnmounted(() => {
         class="icon-button"
         :class="!showRootPosts ? 'selected-button' : ''"
         @click="showRootPosts = false"
-        title="View: List | This control does not have an effect on pinned threads."
+        :title="$t('hint.view_mode_list')"
       >
         <div class="ui-icon thread-icon"></div>
       </button>
@@ -288,7 +296,7 @@ onUnmounted(() => {
         class="icon-button"
         :class="showRootPosts ? 'selected-button' : ''"
         @click="showRootPosts = true"
-        title="View: Root posts | This control does not have an effect on pinned threads."
+        :title="$t('hint.view_mode_post')"
       >
         <div class="ui-icon post-icon"></div>
       </button>

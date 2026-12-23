@@ -38,8 +38,8 @@ export async function getProfilePicture(username) {
   const extensions = ['jpg', 'gif']
   const defaultIcon = 'https://network.maltion.com/resources/DefaultIcon.png'
 
-  if (profilePictureCache[username]) {
-    return profilePictureCache[username]
+  if (profilePictureCache[username.toLowerCase()]) {
+    return profilePictureCache[username.toLowerCase()]
   }
 
   const checkUrl = (url) => {
@@ -55,12 +55,12 @@ export async function getProfilePicture(username) {
     const url = `${baseUrl}.${ext}?cb=${timestamp}`
     const exists = await checkUrl(url)
     if (exists) {
-      profilePictureCache[username] = url
+      profilePictureCache[username.toLowerCase()] = url
       return url
     }
   }
 
-  profilePictureCache[username] = defaultIcon
+  profilePictureCache[username.toLowerCase()] = defaultIcon
   return defaultIcon
 }
 
@@ -167,6 +167,8 @@ export async function initializeSession(forceLogin = false) {
 
     session.loggedIn = false
     return false
+  } catch (error) {
+    console.error(error)
   } finally {
     session.initialized = true
   }

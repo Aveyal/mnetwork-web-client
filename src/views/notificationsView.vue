@@ -3,6 +3,8 @@ import NotificationTag from '@/components/NotificationTag.vue'
 import { session } from '@/utils/user'
 import { onMounted, ref } from 'vue'
 import { popup } from '@/utils/popup'
+import { useI18n } from 'vue-i18n'
+const { t } = useI18n()
 
 let pushNotificationsEnabled = false
 const notifications = ref(null)
@@ -33,25 +35,25 @@ onMounted(() => {
 
 <template>
   <div class="detail-header">
-    <h2>Notifications</h2>
-    <p>Unread: {{ unread }}</p>
+    <h2>{{ $t('title.notifications') }}</h2>
+    <p>{{ t('hint.unread_notifications', { count: unread }) }}</p>
   </div>
   <div class="notice" v-if="pushNotificationsEnabled">
     <div class="content">
       <div class="ui-icon no-notifications"></div>
       <div class="text">
-        <h3>Push notifications are disabled.</h3>
-        <p>Enable push notifications to receive MNetwork notifications in your device.</p>
+        <h3>{{ $t('subtitle.push_notifications_disabled') }}</h3>
+        <p>{{ $t('msg.push_notifications_disabled') }}</p>
       </div>
     </div>
     <div class="button-column">
-      <button class="secondary-button">Dismiss</button>
-      <button class="primary-button">Subscribe</button>
+      <button class="secondary-button">{{ $t('actions.dismiss') }}</button>
+      <button class="primary-button">{{ $t('actions.subscribe') }}</button>
     </div>
   </div>
   <div class="notifications-container">
     <p v-if="notifications && notifications.length == 0">
-      You haven't ever received any notification.
+      {{ $t('hint.never_received_notifications') }}
     </p>
     <template v-for="notification in notifications" :key="notification">
       <NotificationTag

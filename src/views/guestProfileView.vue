@@ -43,8 +43,8 @@ function signIn() {
 <template>
   <div class="guest-registered" v-if="session.guestName != null">
     <div class="detail-header">
-      <h2>Guest profile</h2>
-      <p>You have not signed in, so a guest profile is being used at the moment.</p>
+      <h2>{{ $t('title.guest_profile') }}</h2>
+      <p>{{ $t('msg.guest_profile') }}</p>
     </div>
 
     <div class="guest-card">
@@ -61,19 +61,11 @@ function signIn() {
   </div>
   <div class="guest-not-registered" v-else>
     <div class="detail-header">
-      <h2>Create a guest profile or sign in</h2>
-      <p>
-        You can create a guest profile simply by specifying a name that doesn't need to be unique.
-        Guest profiles allow you to stay anonymous and avoid using a full Maltion.com account, which
-        requires an unique username and other information some may not want to provide. However,
-        guest profiles are limited in functionality and don't have control over their posts.
-        Although guest profiles do not use browser storage like cookies or localStorage,
-        consequently, it means your network will share the same guest profile. If you want to keep
-        your profile and data, consider signing in with a full account instead.
-      </p>
+      <h2>{{ $t('title.create_guest_profile') }}</h2>
+      <p>{{ $t('msg.create_guest_profile') }}</p>
       <form ref="guestRegistrationForm">
         <div class="form-group">
-          <label for="guest-name">Guest name:</label>
+          <label for="guest-name">{{ $t('field.guest_name') }}</label>
           <input
             type="text"
             id="guest-name"
@@ -84,8 +76,12 @@ function signIn() {
         </div>
         <div class="form-group">
           <div class="push-right"></div>
-          <button class="secondary-button" type="button" @click="signIn()">Sign in instead</button>
-          <button class="primary-button" type="submit">Create guest profile</button>
+          <button class="secondary-button" type="button" @click="signIn()">
+            {{ $t('actions.signin_instead') }}
+          </button>
+          <button class="primary-button" type="submit">
+            {{ $t('actions.create_guest_profile') }}
+          </button>
         </div>
       </form>
     </div>

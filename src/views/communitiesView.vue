@@ -2,6 +2,9 @@
 import { ref, onMounted } from 'vue'
 import { initializeSession, session } from '@/utils/user'
 import CommunityTag from '@/components/CommunityTag.vue'
+import { useI18n } from 'vue-i18n'
+const { t } = useI18n()
+
 const featuredCommunities = ref([])
 const followedCommunities = ref([])
 const myCommunities = ref([])
@@ -41,17 +44,24 @@ onMounted(async () => {
   <section class="low-margin">
     <div class="detail-header">
       <div class="content">
-        <h2>MNetwork communities</h2>
+        <h2>{{ $t('title.mnetwork_communities') }}</h2>
         <p>
-          A community is simply a customizable group of threads related to what the community is
-          about. They can also be called forums.
+          {{ $t('msg.mnetwork_comm_desc1') }}
         </p>
         <p v-if="!session.loggedIn">
-          You can create your own communities after
-          <a href="https://accounts.maltion.com/login?next=mnetwork"
-            >signing in with a Maltion account</a
-          >
-          or <a href="https://accounts.maltion.com/register">signing up.</a>
+          <i18n-t keypath="msg.mnetwork_comm_desc2.msg" tag="span" style="color: inherit">
+            <template #signin>
+              <a href="https://accounts.maltion.com/login?next=mnetwork">
+                {{ t('msg.mnetwork_comm_desc2.signin') }}
+              </a>
+            </template>
+
+            <template #signup>
+              <a href="https://accounts.maltion.com/register">
+                {{ t('msg.mnetwork_comm_desc2.signup') }}
+              </a>
+            </template>
+          </i18n-t>
         </p>
       </div>
       <div class="ui-icon community-icon big-icon"></div>
@@ -60,7 +70,7 @@ onMounted(async () => {
   <section v-if="followedCommunities.length > 0 && session.loggedIn">
     <div class="detail-header">
       <div class="content">
-        <h2>Communities you follow</h2>
+        <h2>{{ $t('title.communities_you_follow') }}</h2>
       </div>
     </div>
     <div class="community-container-container">
@@ -80,12 +90,12 @@ onMounted(async () => {
   <section>
     <div class="detail-header">
       <div class="content">
-        <h2>Featured Communities</h2>
+        <h2>{{ $t('title.featured_communities') }}</h2>
       </div>
     </div>
     <p v-if="loadedSections < 3 && featuredCommunities > 0" class="load-msg">Loading...</p>
     <p v-if="loadedSections >= 3 && featuredCommunities.length == 0" class="load-msg">
-      No featured communities.
+      {{ $t('hint.no_featured_communities') }}
     </p>
     <div class="community-container-container">
       <div class="community-container" v-if="featuredCommunities">
@@ -104,18 +114,18 @@ onMounted(async () => {
   <section v-if="session.loggedIn">
     <div class="detail-header">
       <div class="content">
-        <h2>Your communities</h2>
+        <h2>{{ $t('title.your_communities') }}</h2>
       </div>
       <div class="options">
         <RouterLink class="primary-button" to="/new-community">
           <div class="ui-icon add-icon"></div>
-          New Community
+          {{ $t('action.new_community') }}
         </RouterLink>
       </div>
     </div>
-    <p v-if="loadedSections < 3" class="load-msg">Loading...</p>
+    <p v-if="loadedSections < 3" class="load-msg">{{ $t('hint.loading') }}</p>
     <p v-if="loadedSections >= 3 && myCommunities.length == 0" class="load-msg">
-      You don't have any community yet.
+      {{ $t('hint.no_own_communities') }}
     </p>
     <div class="community-container-container">
       <div class="community-container" v-if="myCommunities">

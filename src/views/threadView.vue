@@ -8,6 +8,8 @@ import ErrorMsg from '@/components/ErrorMsg.vue'
 import defaultPfp from '@/assets/default-profile-picture.svg'
 import bellSFX from '@/assets/bell.wav'
 import { playAudio } from '@/utils/audio'
+import { useI18n } from 'vue-i18n'
+const { t } = useI18n()
 
 const posts = ref([])
 const thread = ref(null)
@@ -246,7 +248,7 @@ onUnmounted(() => {
 <template>
   <div class="detail-header">
     <div class="content">
-      <h2>{{ thread?.title || 'Loading...' }}</h2>
+      <h2>{{ thread?.title || t('hint.loading') }}</h2>
 
       <div class="author-tag" v-if="thread">
         <img
@@ -274,10 +276,18 @@ onUnmounted(() => {
         :disabled="isLoading"
         @click="toggleFollow"
       >
-        {{ isLoading ? 'Loading...' : isFollowing ? 'Unfollow' : 'Follow' }}
+        {{
+          isLoading
+            ? $t('hint.loading')
+            : isFollowing
+              ? $t('actions.unfollow')
+              : $t('actions.follow')
+        }}
       </button>
 
-      <button class="primary-button" @click="focusPostBox()" ref="mainPostButton">Post</button>
+      <button class="primary-button" @click="focusPostBox()" ref="mainPostButton">
+        {{ $t('actions.post') }}
+      </button>
     </div>
   </div>
 

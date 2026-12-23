@@ -41,7 +41,7 @@ const adminOverlay = ref(null)
 const showSidebar = ref(false)
 const query = ref('')
 const router = useRouter()
-const { t } = useI18n()
+const { t, tm } = useI18n()
 
 let notificationId = 0
 let isAdminOpen = false
@@ -71,7 +71,7 @@ provide('markdownPrompt', markdownPrompt)
 provide('passwordPrompt', passwordPrompt)
 provide('popup', popup)
 
-let friendStrings = t('tip.friend_online')
+let friendStrings = tm('tip.friend_online')
 
 let lastFriendNotification = {}
 let friendNotificationCount = {}
@@ -248,7 +248,7 @@ class MLPClient {
             if (friendNotificationCount[data.content.id] == 5) playAudio(presenceErrorSFX)
             else playAudio(presenceOnlineSFX)
             showInfoTag(
-              `${data.content.displayName}${friendStrings[friendNotificationCount[data.content.id] || 0]}`,
+              `${friendStrings[friendNotificationCount[data.content.id] || 0].replace('{user}', data.content.displayName)}`,
               data.content.username,
             )
           }
@@ -500,7 +500,10 @@ onUnmounted(() => {
       <RouterLink to="/notifications">
         <div class="ui-icon notifications"></div>
         <span>{{ $t('nav.notifications') }}</span>
-        <div class="count notifications" v-if="session.notification_count = 0">
+        <div
+          class="count notifications"
+          v-if="session.initialized && session.loggedIn && session.notification_count > 0"
+        >
           {{ session.notification_count < 1000 ? session.notification_count : 'uhh' }}
         </div>
       </RouterLink>

@@ -10,6 +10,7 @@ import ThreadTag from '@/components/ThreadTag.vue'
 import PostTag from '@/components/PostTag.vue'
 import UserTag from '@/components/UserTag.vue'
 import { session, initializeSession } from '@/utils/user'
+import { submitAPI } from '@/utils/api'
 
 const route = useRoute()
 const router = useRouter()
@@ -108,6 +109,20 @@ async function fetchTabContent(tabKey, reset = false) {
   }
 }
 
+async function followUser() {
+  const response = await submitAPI('mnetwork/follow-user', 'POST', 'include', {
+    user: user.value.profile.username,
+  })
+  if (response.ok) user.value.profile.following = true
+}
+
+async function unfollowUser() {
+  const response = await submitAPI('mnetwork/unfollow-user', 'POST', 'include', {
+    user: user.value.profile.username,
+  })
+  if (response.ok) user.value.profile.following = false
+}
+
 function getComponentProps(item) {
   if (currentTab.value === 'communities') {
     return {
@@ -158,7 +173,7 @@ const parsedBiography = computed(() => {
 
 onMounted(async () => {
   await initializeSession()
-  if (!session.loggedIn || !session.initialized) {
+  if (!route.params.username && (!session.loggedIn || !session.initialized)) {
     router.push('guest-profile')
   }
   getUserInformation()
@@ -199,7 +214,7 @@ watch(sentinelRef, (newVal) => {
         class="pfp"
       />
       <div class="user-text">
-        <h1 v-if="isLoading">Loading...</h1>
+        <h1 v-if="isLoading">{{ $t('hint.loading') }}</h1>
         <div class="names-string" v-else>
           <h1 :style="`color: ${user?.username_color || 'var(--text-color)'}`">
             {{
@@ -227,12 +242,17 @@ watch(sentinelRef, (newVal) => {
     </div>
     <div class="profile-options">
       <button class="option-button icon-button"><div class="ui-icon add-friend"></div></button>
-      <button class="primary-button">Follow</button>
+      <button class="primary-button" v-if="!user?.profile.following" @click="followUser">
+        {{ $t('actions.follow') }}
+      </button>
+      <button class="secondary-button" v-else @click="unfollowUser">
+        {{ $t('actions.unfollow') }}
+      </button>
     </div>
   </div>
 
   <div class="biography-box">
-    <h4>Biography</h4>
+    <h4>{{ $t('subtitle.biography') }}</h4>
     <div class="biography-content" v-html="parsedBiography"></div>
   </div>
 

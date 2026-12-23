@@ -42,7 +42,9 @@
     "dismiss": "Dismiss",
     "subscribe": "Subscribe",
     "follow": "Follow",
-    "unfollow": "Unfollow"
+    "unfollow": "Unfollow",
+    "transfer_ownership": "Transfer ownership",
+    "delete_community": "Delete community"
   },
 
   "context_actions": {
@@ -120,6 +122,7 @@
     "managers": "Managers",
     "danger_zone": "Danger zone",
     "online_friends": "Online friends",
+    "all_friends": "All friends",
     "incoming_friend_requests": "Incoming friend requests",
     "outgoing_friend_requests": "Outgoing friend requests",
     "scratch_cloud_rooms": "Scratch cloud rooms",
@@ -220,6 +223,7 @@
     "no_own_communities": "You don't have any community yet.",
     "no_managers": "This community has no managers",
     "no_online_friends": "None of your friends are online at the moment.",
+    "no_online_friends_short": "No online friends.",
     "no_pending_incoming_friend_requests": "No pending incoming friend requests",
     "no_pending_outgoing_friend_requests": "No pending outgoing friend requests",
     "no_game_rooms": "None of your friends are playing on MNetwork at the moment.",
@@ -263,6 +267,7 @@
     "community_description": "Community description",
     "community_id": "Community ID",
     "community_owner": "Community owner",
+    "followers": "Followers",
     "enter_community_name": "Enter a name for this community",
     "total_unique_views": "Total unique views (per network)",
     "sort_threads": "Sort threads by:",

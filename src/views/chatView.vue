@@ -370,7 +370,7 @@ onUnmounted(() => {
   <div class="dm-page">
     <div class="friend-list-wrapper">
       <div class="friend-list-title">
-        <h3>All friends</h3>
+        <h3>{{ $t('subtitle.all_friends') }}</h3>
         <button class="option-button icon-button" @click="addFriend()">
           <div class="ui-icon add-friend"></div>
         </button>
@@ -380,7 +380,7 @@ onUnmounted(() => {
           v-if="session.initialized && session.friend_list.length == 0 && loadedFriends"
           class="empty-content"
         >
-          You don't have any friends :(
+          {{ $t('hint.no_friends') }}
         </p>
         <FriendTag
           v-for="friend in sortedFriends"

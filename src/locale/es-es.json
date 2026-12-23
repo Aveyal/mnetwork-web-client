@@ -42,7 +42,9 @@
     "dismiss": "Cerrar",
     "subscribe": "Suscribirse",
     "follow": "Seguir",
-    "unfollow": "Dejar de seguir"
+    "unfollow": "Dejar de seguir",
+    "transfer_ownership": "Transferir propiedad",
+    "delete_community": "Eliminar comunidad"
   },
 
   "context_actions": {
@@ -120,6 +122,7 @@
     "managers": "Moderadores",
     "danger_zone": "Zona de peligro",
     "online_friends": "Amigos en línea",
+    "all_friends": "Todos los amigos",
     "incoming_friend_requests": "Solicitudes entrantes",
     "outgoing_friend_requests": "Solicitudes salientes",
     "scratch_cloud_rooms": "Salas multijugador (Scratch)",
@@ -220,6 +223,7 @@
     "no_own_communities": "Todavía no tienes ninguna comunidad.",
     "no_managers": "Esta comunidad no tiene moderadores",
     "no_online_friends": "Ninguno de tus amigos está en línea en este momento.",
+    "no_online_friends_short": "Nadie está en línea.",
     "no_pending_incoming_friend_requests": "No hay solicitudes de amistad entrantes pendientes.",
     "no_pending_outgoing_friend_requests": "No hay solicitudes de amistad salientes pendientes.",
     "no_game_rooms": "Ninguno de tus amigos está jugando en MNetwork en este momento.",
@@ -263,6 +267,7 @@
     "community_description": "Descripción de comunidad",
     "community_id": "ID de comunidad",
     "community_owner": "Propietario de comunidad",
+    "followers": "Seguidores",
     "enter_community_name": "Introduce un nombre para esta comunidad",
     "total_unique_views": "Total de visitas únicas (por red)",
     "sort_threads": "Ordenar hilos por:",

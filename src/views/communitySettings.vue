@@ -427,7 +427,7 @@ onMounted(async () => {
 <template>
   <div class="detail-header">
     <h2>{{ fetchedCommunity?.community?.name || 'Loading...' }}</h2>
-    <p>Community settings</p>
+    <p>{{ $t('title.community_settings') }}</p>
   </div>
   <div class="tab-control-wrapper">
     <button
@@ -436,7 +436,7 @@ onMounted(async () => {
       @click="switchTab('overview')"
       ref="overviewTabButton"
     >
-      Overview
+      {{ $t('subtitle.overview') }}
     </button>
     <button
       class="tab-button"
@@ -445,10 +445,10 @@ onMounted(async () => {
       ref="permissionsTabButton"
       v-if="fetchedCommunity.manager"
     >
-      Permissions
+      {{ $t('subtitle.permissions') }}
     </button>
     <button class="tab-button" tabindex="0" @click="switchTab('managers')" ref="managersTabButton">
-      Managers
+      {{ $t('subtitle.managers') }}
     </button>
     <button
       class="tab-button dangerous-tab"
@@ -457,15 +457,15 @@ onMounted(async () => {
       ref="advancedTabButton"
       v-if="iAmTheOwner"
     >
-      Danger zone
+      {{ $t('subtitle.danger_zone') }}
     </button>
   </div>
   <div class="content-wrapper" ref="overviewTab" style="display: flex">
-    <h3>Community information</h3>
+    <h3>{{ $t('title.comm_information') }}</h3>
     <table :class="{ hide: !fetchedCommunity.manager }">
       <tbody>
         <tr>
-          <th>Community name</th>
+          <th>{{ $t('field.community_name') }}</th>
           <td>
             <input
               type="text"
@@ -476,19 +476,21 @@ onMounted(async () => {
           </td>
         </tr>
         <tr>
-          <th>Community description</th>
-          <td><button @click="descriptionChangeHandler">Edit description</button></td>
+          <th>{{ $t('field.community_description') }}</th>
+          <td>
+            <button @click="descriptionChangeHandler">{{ $t('actions.edit_description') }}</button>
+          </td>
         </tr>
       </tbody>
     </table>
     <table>
       <tbody>
         <tr>
-          <th>Community ID</th>
+          <th>{{ $t('field.community_id') }}</th>
           <td>{{ communityId }}</td>
         </tr>
         <tr>
-          <th>Community author</th>
+          <th>{{ $t('field.community_owner') }}</th>
           <td>
             <RouterLink :to="`/users/${fetchedCommunity?.community?.author_name?.toLowerCase()}`">{{
               fetchedCommunity?.community?.author_name
@@ -498,23 +500,23 @@ onMounted(async () => {
           </td>
         </tr>
         <tr>
-          <th>Creation date</th>
+          <th>{{ $t('field.creation_date') }}</th>
           <td>{{ fetchedCommunity?.community?.timestamp?.replace('T', ' ') || 'Unknown' }}</td>
         </tr>
         <tr>
-          <th>Last activity (time)</th>
+          <th>{{ $t('field.last_activity_time') }}</th>
           <td>{{ fetchedCommunity?.community?.last_activity?.replace('T', ' ') || 'Unknown' }}</td>
         </tr>
         <tr>
-          <th>Last activity (action)</th>
+          <th>{{ $t('field.last_activity_action') }}</th>
           <td>{{ fetchedCommunity?.community?.activity_detail || 'Unknown' }}</td>
         </tr>
         <tr>
-          <th>Followers</th>
+          <th>{{ $t('field.followers') }}</th>
           <td>{{ fetchedCommunity?.community?.follows || 'Unknown' }}</td>
         </tr>
         <tr>
-          <th>Total unique views (per network)</th>
+          <th>{{ $t('field.total_unique_views') }}</th>
           <td>{{ fetchedCommunity?.community?.views || 'Unknown' }}</td>
         </tr>
       </tbody>
@@ -522,17 +524,16 @@ onMounted(async () => {
   </div>
 
   <div class="content-wrapper" ref="permissionsTab">
-    <h3>Permissions</h3>
+    <h3>{{ $t('subtitle.permissions') }}</h3>
     <form class="permission-list" @submit="updateCommunityPermissions">
-      <h4>General</h4>
+      <h4>{{ $t('title.general') }}</h4>
       <div class="checkbox-wrapper">
         <div class="checkbox">
           <input type="checkbox" name="lock-community-checkbox" ref="lockCommunityCheckbox" />
-          <label for="lock-community-checkbox">Lock community</label>
+          <label for="lock-community-checkbox">{{ $t('actions.lock_community') }}</label>
         </div>
         <h5>
-          This prevents anyone, except the community managers and owner, from posting any content in
-          the community.
+          {{ $t('hint.lock_community') }}
         </h5>
       </div>
       <div class="checkbox-wrapper">
@@ -542,17 +543,19 @@ onMounted(async () => {
             name="allow-thread-creation-checkbox"
             ref="allowThreadCreationCheckbox"
           />
-          <label for="allow-thread-creation-checkbox">Allow thread creation</label>
+          <label for="allow-thread-creation-checkbox">{{
+            $t('actions.allow_thread_creation')
+          }}</label>
         </div>
         <h5>
-          This allows anyone to create threads in the community. If it's disabled, only the
-          community managers and owner would be able to create threads, and the rest would only be
-          able to post inside existing threads.
+          {{ $t('hint.allow_thread_creation') }}
         </h5>
       </div>
       <div class="button-row">
-        <button type="button" @click="discardNewPermissions">Discard changes</button>
-        <button type="submit">Apply changes</button>
+        <button type="button" @click="discardNewPermissions">
+          {{ $t('actions.discard_changes') }}
+        </button>
+        <button type="submit">{{ $t('actions.apply_changes') }}</button>
       </div>
     </form>
   </div>
@@ -560,11 +563,11 @@ onMounted(async () => {
   <div class="content-wrapper" ref="managersTab">
     <div class="tab-title">
       <div class="tab-text">
-        <h3>Managers</h3>
-        <p v-if="iAmTheOwner">Right click an existing manager for options.</p>
-        <p v-else>These users are managing this community.</p>
+        <h3>{{ $t('subtitle.managers') }}</h3>
+        <p v-if="iAmTheOwner">{{ $t('hint.right_click_manager_for_options') }}</p>
+        <p v-else>{{ $t('hint.managers_not_owner') }}</p>
       </div>
-      <button @click="addManager" v-if="iAmTheOwner">Add manager</button>
+      <button @click="addManager" v-if="iAmTheOwner">{{ $t('actions.add_manager') }}</button>
     </div>
     <div class="manager-list">
       <UserTag
@@ -575,44 +578,41 @@ onMounted(async () => {
         @contextmenu.prevent="openManagerCMenu($event, manager)"
       />
       <p class="empty-content" v-if="fetchedCommunityManagers.length == 0">
-        This community has no managers
+        {{ $t('hint.no_managers') }}
       </p>
     </div>
   </div>
 
   <div class="content-wrapper" ref="advancedTab">
-    <h3>Danger zone</h3>
+    <h3>{{ $t('subtitle.danger_zone') }}</h3>
     <div class="danger-zone red-zone">
       <div class="ui-icon warning-icon"></div>
       <div class="text-part">
-        <h3>WARNING: NON-REVERSIBLE OPTIONS!</h3>
+        <h3>{{ $t('title.scary_warning') }}</h3>
         <p>
-          These settings <strong>cannot be undone</strong>. Your ownership of the community will be
-          permanently lost after using one of these options. Because of this, you'll be asked to
-          enter again your Maltion.com account password in order to proceed.
+          {{ $t('msg.scary_warning') }}
         </p>
       </div>
     </div>
     <div class="danger-zone">
       <div class="danger-option">
         <div class="option-text">
-          <h4>Transfer community ownership</h4>
-          <p>This transfers your ownership of the community to one of your managers.</p>
+          <h4>{{ $t('title.transfer_comm_ownership') }}</h4>
+          <p>{{ $t('hint.transfer_comm_ownership') }}</p>
         </div>
         <button class="secondary-button" @click="transferCommunityOwnership">
-          Transfer ownership
+          {{ $t('actions.transfer_ownership') }}
         </button>
       </div>
       <div class="danger-option">
         <div class="option-text">
-          <h4>Delete community</h4>
+          <h4>{{ $t('title.delete_community') }}</h4>
           <p>
-            This <strong>permanently deletes</strong> your community, all of its threads, and all of
-            its posts. It's not possible to get any of these back afterwards.
+            {{ $t('hint.delete_community') }}
           </p>
         </div>
         <button class="primary-button danger-button" @click="deleteCommunity">
-          Delete community
+          {{ $t('actions.delete_community') }}
         </button>
       </div>
     </div>

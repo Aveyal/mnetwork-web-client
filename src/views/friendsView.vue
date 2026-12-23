@@ -457,7 +457,7 @@ onUnmounted(() => {
 <template>
   <div class="friend-list-wrapper">
     <div class="friend-list-title">
-      <h3>All friends</h3>
+      <h3>{{ $t('subtitle.all_friends') }}</h3>
       <button class="option-button icon-button" @click="addFriend()">
         <div class="ui-icon add-friend"></div>
       </button>
@@ -467,7 +467,7 @@ onUnmounted(() => {
         v-if="session.initialized && session.friend_list.length == 0 && loadedFriends"
         class="empty-content"
       >
-        You don't have any friends :(
+        {{ $t('hint.no_friends') }}
       </p>
       <friendTag
         v-for="friend in sortedFriends"
@@ -489,7 +489,7 @@ onUnmounted(() => {
       @click="switchTab('online')"
       ref="onlineFriendsTabButton"
     >
-      <span class="show-pc">Online friends</span>
+      <span class="show-pc">{{ $t('subtitle.online_friends') }}</span>
       <span class="show-mobile">Online</span>
     </button>
     <button
@@ -498,7 +498,7 @@ onUnmounted(() => {
       @click="switchTab('all')"
       ref="allFriendsTabButton"
     >
-      All friends
+      {{ $t('subtitle.all_friends') }}
     </button>
     <button
       class="tab-button"
@@ -506,8 +506,8 @@ onUnmounted(() => {
       @click="switchTab('incoming')"
       ref="incomingFriendRequestsButton"
     >
-      <span class="show-pc">Incoming friend requests</span>
-      <span class="show-mobile">Incoming requests</span>
+      <span class="show-pc">{{ $t('subtitle.incoming_friend_requests') }}</span>
+      <span class="show-mobile">{{ $t('subtitle.incoming_friend_requests') }}</span>
     </button>
     <button
       class="tab-button"
@@ -515,8 +515,8 @@ onUnmounted(() => {
       @click="switchTab('outgoing')"
       ref="outgoingFriendRequestsButton"
     >
-      <span class="show-pc">Outgoing friend requests</span>
-      <span class="show-mobile">Outgoing requests</span>
+      <span class="show-pc">{{ $t('subtitle.outgoing_friend_requests') }}</span>
+      <span class="show-mobile">{{ $t('subtitle.outgoing_friend_requests') }}</span>
     </button>
     <button
       class="tab-button"
@@ -524,7 +524,7 @@ onUnmounted(() => {
       @click="switchTab('scratchRooms')"
       ref="scratchRoomsTabButton"
     >
-      Scratch cloud rooms
+      {{ $t('subtitle.scratch_cloud_rooms') }}
     </button>
   </div>
 
@@ -542,7 +542,7 @@ onUnmounted(() => {
       "
     />
     <p v-if="session.online_friends.length == 0 && loadedFriends" class="empty-content">
-      No online friends.
+      {{ $t('hint.no_online_friends') }}
     </p>
   </div>
 
@@ -558,7 +558,7 @@ onUnmounted(() => {
       @contextmenu.prevent="openFriendMenu($event, friend)"
     />
     <p v-if="session.friend_list.length == 0 && loadedFriends" class="empty-content">
-      You don't have any friends. :(
+      {{ $t('hint.no_friends') }}
     </p>
   </div>
 
@@ -573,7 +573,7 @@ onUnmounted(() => {
       @contextmenu.prevent="openIncomingFriendRequestMenu($event, user)"
     />
     <p v-if="session.incoming_friend_requests.length == 0 && loadedFriends" class="empty-content">
-      No pending incoming friend requests.
+      {{ $t('hint.no_pending_incoming_friend_requests') }}
     </p>
   </div>
 
@@ -588,7 +588,7 @@ onUnmounted(() => {
       @contextmenu.prevent="openOutgoingFriendRequestMenu($event, user)"
     />
     <p v-if="session.outgoing_friend_requests.length == 0 && loadedFriends" class="empty-content">
-      No pending outgoing friend requests.
+      {{ $t('hint.no_pending_outgoing_friend_requests') }}
     </p>
   </div>
 
@@ -605,7 +605,7 @@ onUnmounted(() => {
       @contextmenu.prevent="openScratchRoomsMenu($event, friend)"
     />
     <p v-if="session.room_friends.length == 0 && loadedFriends" class="empty-content">
-      None of your friends are playing on MNetwork at the moment.
+      {{ $t('hint.no_game_rooms') }}
     </p>
   </div>
 
