@@ -207,4 +207,15 @@ function confirm() {
   opacity: 0.5;
   cursor: not-allowed;
 }
+
+.editor-content {
+  max-height: 50vh;
+  overflow-y: auto;
+}
+
+.character-counter {
+  font-size: 0.8rem;
+  opacity: 0.6;
+  margin-top: 4px;
+}
 </style>

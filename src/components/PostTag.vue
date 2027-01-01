@@ -303,7 +303,9 @@ async function handleCMSelect({ action }) {
   }
 
   if (action === 'edit-content') {
-    const newContent = await popup.markdown('Edit content', props.content)
+    const newContent = await popup.markdown('Edit content', props.content, {
+      maximumLength: 10000,
+    })
     if (newContent) {
       const response = await submitAPI('mnetwork/update-thread-description', 'POST', 'include', {
         thread_id: props.id,
