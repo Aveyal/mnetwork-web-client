@@ -304,6 +304,7 @@ onUnmounted(() => {
       :likes="thread?.likes"
       :image_type="thread?.has_image"
       :is_root_post="true"
+      :is_thread_locked="thread?.locked"
       :liked="thread?.liked"
       :username_color="thread.extra_info['Username color']"
     />
@@ -349,6 +350,7 @@ onUnmounted(() => {
           :likes="post?.likes"
           :replies="post?.replies"
           :liked="post?.liked"
+          :is_thread_locked="thread?.locked"
           :image_type="post?.has_image"
           :username_color="post.extra_info['Username color']"
           @posted="handlePosted"

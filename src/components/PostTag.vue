@@ -17,6 +17,7 @@ import { getProfilePicture } from '@/utils/user.js'
 import { renderContent } from '@/utils/render.js'
 import { removePeriod } from '@/utils/string.js'
 import { popup } from '@/utils/popup.js'
+import { submitAPI } from '@/utils/api'
 
 const router = useRouter()
 const props = defineProps({
@@ -24,6 +25,7 @@ const props = defineProps({
   thread_id: { type: Number, required: false },
   is_thread: { type: Boolean, required: false },
   is_root_post: { type: Boolean, required: false },
+  is_thread_locked: { type: Boolean, required: false },
   is_reply: { type: Boolean, required: false },
   image_type: { type: Number, required: false },
   community_id: { type: Number, required: false },
@@ -70,6 +72,23 @@ const menuItems = computed(() => {
     { label: 'See details', action: 'details', icon: 'info' },
     { label: 'Report', action: 'report', danger: true, icon: 'report' },
   ]
+
+  const isOwnThread =
+    (props.is_thread || props.is_root_post) &&
+    session?.username &&
+    props.authorUsername?.toLowerCase() === session.username?.toLowerCase()
+
+  if (isOwnThread) {
+    items.push(
+      { type: 'separator' },
+      { label: 'Edit title', action: 'edit-title', icon: 'edit' },
+      { label: 'Edit content', action: 'edit-content', icon: 'edit' },
+      { label: 'Delete thread', action: 'delete-thread', danger: true, icon: 'trash' },
+    )
+    if (props.is_thread_locked)
+      items.push({ label: 'Unlock thread', action: 'unlock-thread', icon: 'lock-open' })
+    else items.push({ label: 'Lock thread', action: 'lock-thread', icon: 'lock' })
+  }
 
   if (clickedImageUrl.value) {
     items.unshift(
@@ -139,6 +158,8 @@ const profilePicture = ref(null)
 
 const CHARACTER_LIMIT = 300
 const isAnimating = ref(false)
+
+const softRefresh = inject('softRefresh')
 
 function toggleExpand() {
   isExpanded.value = !isExpanded.value
@@ -259,10 +280,71 @@ async function handleCMSelect({ action }) {
     await copyAudio.play().catch(() => {})
   }
   if (action === 'copy-link') {
-    navigator.clipboard.writeText(`https://mnetwork-beta.maltion.com/threads/${props.is_thread || props.is_root_post ? props.id : props.thread_id+"#"+props.id}`)
+    navigator.clipboard.writeText(
+      `https://mnetwork-beta.maltion.com/threads/${props.is_thread || props.is_root_post ? props.id : props.thread_id + '#' + props.id}`,
+    )
     if (session?.settings?.disableSFX) return
     copyAudio.currentTime = 0
     await copyAudio.play().catch(() => {})
+  }
+
+  if (action === 'edit-title') {
+    const newTitle = await popup.prompt('Edit title', 'Enter a new title for this thread:', {
+      type: 'input',
+      defaultValue: props.title,
+    })
+    if (newTitle) {
+      const response = await submitAPI('mnetwork/update-thread-title', 'POST', 'include', {
+        thread_id: props.id,
+        value: newTitle,
+      })
+      if (response.ok) softRefresh()
+    }
+  }
+
+  if (action === 'edit-content') {
+    const newContent = await popup.markdown('Edit content', props.content)
+    if (newContent) {
+      const response = await submitAPI('mnetwork/update-thread-description', 'POST', 'include', {
+        thread_id: props.id,
+        value: newContent,
+      })
+      if (response.ok) softRefresh()
+    }
+  }
+
+  if (action === 'delete-thread') {
+    if (
+      await popup.confirm(
+        'Delete thread',
+        'Are you sure you want to delete this thread? This action cannot be undone.',
+        { type: 'warning' },
+      )
+    ) {
+      const response = await submitAPI('mnetwork/delete-thread', 'POST', 'include', {
+        thread_id: props.id,
+      })
+      if (response.ok) {
+        popup.alert('Thread deleted', 'The thread has been successfully deleted.', {
+          type: 'success',
+        })
+        router.push('/')
+      }
+    }
+  }
+
+  if (action === 'lock-thread') {
+    const response = await submitAPI('mnetwork/lock-thread', 'POST', 'include', {
+      thread_id: props.id,
+    })
+    if (response.ok) softRefresh()
+  }
+
+  if (action === 'unlock-thread') {
+    const response = await submitAPI('mnetwork/unlock-thread', 'POST', 'include', {
+      thread_id: props.id,
+    })
+    if (response.ok) softRefresh()
   }
 
   if (action === 'details') {

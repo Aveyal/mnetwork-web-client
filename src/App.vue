@@ -36,6 +36,7 @@ const lastRightClick = ref(0)
 const notifications = ref([])
 const notificationAudio = new Audio(notificationSFX)
 const recentCommunities = ref([])
+const refreshKey = ref(0)
 
 const adminOverlay = ref(null)
 const showSidebar = ref(false)
@@ -70,6 +71,7 @@ provide('showInfoTag', showInfoTag)
 provide('markdownPrompt', markdownPrompt)
 provide('passwordPrompt', passwordPrompt)
 provide('popup', popup)
+provide('softRefresh', refreshView)
 
 let friendStrings = tm('tip.friend_online')
 
@@ -315,6 +317,10 @@ class MLPClient {
   }
 }
 
+function refreshView() {
+  refreshKey.value++
+}
+
 const mlpClient = new MLPClient()
 provide('MLPClient', mlpClient)
 setMLPClient(mlpClient)
@@ -546,7 +552,7 @@ onUnmounted(() => {
 
   <main :class="{ 'grayscale-bg': popupState.overlayVisible && popupState.passwordDialogVisible }">
     <div class="content" id="main-content" tabindex="-1">
-      <RouterView :key="$route.fullPath" />
+      <RouterView :key="`${$route.fullPath}-${refreshKey}`" />
     </div>
   </main>
 </template>

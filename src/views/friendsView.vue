@@ -367,41 +367,15 @@ async function handleFriendMenuSelect({ action }) {
     case 'join': {
       const hostId = selectedFRuser.value?.host_id
 
-      console.log('[Scratch Rooms] Joining host:', hostId)
-      console.log('[Scratch Rooms] Selected user:', selectedFRuser.value)
-
       if (hostId == null) {
         console.error('Missing host ID:', selectedFRuser.value)
         popupAlert('Error', 'The selected room has no host ID.', { type: 'error' })
         break
       }
 
-      const payload = {
-        host_id: Number(hostId),
-      }
-
-      console.log('[JOIN DEBUG] Sending:', {
-        type: 'sgr/join_room',
-        content: payload,
-      })
-
       showInfoTag('Joining game...')
 
-      success_unsubscribe?.()
-      error_unsubscribe?.()
-
-      success_unsubscribe = mlpClient.on('sgr/room_credential', (message) => {
-        console.log('[Scratch Rooms] Join success:', message)
-        localStorage.setItem('roomCredential', message.credential)
-        router.push(`/rooms/${message.host_id}`)
-      })
-
-      error_unsubscribe = mlpClient.on('sgr/error', (message) => {
-        console.error('[Scratch Rooms] Join error:', message)
-        popupAlert('Error', message || 'An unknown error has occurred.', { type: 'error' })
-      })
-
-      mlpClient.send('sgr/join_room', payload)
+      router.push(`/rooms/${hostId}`)
 
       break
     }

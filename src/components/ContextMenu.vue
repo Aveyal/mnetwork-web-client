@@ -263,6 +263,26 @@ defineExpose({ open, close })
   -webkit-mask-image: url('@/assets/profile.svg');
 }
 
+.ui-icon.edit {
+  mask-image: url('@/assets/edit.svg');
+  -webkit-mask-image: url('@/assets/edit.svg');
+}
+
+.ui-icon.lock {
+  mask-image: url('@/assets/lock.svg');
+  -webkit-mask-image: url('@/assets/lock.svg');
+}
+
+.ui-icon.lock-open {
+  mask-image: url('@/assets/lock-open.svg');
+  -webkit-mask-image: url('@/assets/lock-open.svg');
+}
+
+.ui-icon.trash {
+  mask-image: url('@/assets/delete.svg');
+  -webkit-mask-image: url('@/assets/delete.svg');
+}
+
 .ui-icon.community,
 .ui-icon.communities {
   mask-image: url('@/assets/communities.svg');
