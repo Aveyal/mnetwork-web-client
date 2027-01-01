@@ -327,11 +327,6 @@ setMLPClient(mlpClient)
 
 onMounted(async () => {
   window.addEventListener('contextmenu', handleRightClick)
-  popupAlert(
-    'MNetwork Beta (Dev build)',
-    "You are currently using a development test build of the new MNetwork frontend. This build is highly unstable, incomplete, has lots of weird visual bugs, and isn't meant for your use at the moment. You're allowed to use this frontend, but be ware of possible future changes or incompatibilities (MNetwork Live Presence or Markdown everywhere will not work with the old frontend).",
-    { type: 'warning' },
-  )
   await initializeSession()
   getRecentCommunities()
   if (session.loggedIn) mlpClient.connect()

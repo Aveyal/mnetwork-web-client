@@ -21,6 +21,7 @@ const props = defineProps({
 
 const referenceIcons = {
   'mnetwork/thread/mention': 'mention',
+  'mnetwork/thread/activity': 'post',
   'mnetwork/post/mention': 'mention',
   'mnetwork/user/follow': 'user',
   'mnetwork/community/user_is_manager': 'community',
@@ -37,6 +38,9 @@ function getContentLink() {
   switch (props.reference_type) {
     case 'mnetwork/thread/mention': {
       return `/threads/${props?.reference_id}`
+    }
+    case 'mnetwork/thread/activity': {
+      return `/threads/${fetchedContent?.value?.thread?.id}#${fetchedContent?.value?.id}`
     }
     case 'mnetwork/post/mention': {
       return `/threads/${fetchedContent?.value?.post?.thread_id}#${props.reference_id}`
@@ -86,6 +90,12 @@ onMounted(async () => {
     case 'mnetwork/thread/mention': {
       fetchedContent.value = await getContent(props.reference_id, 'thread')
       typeToShow.value = 'thread'
+      break
+    }
+
+    case 'mnetwork/thread/activity': {
+      fetchedContent.value = await getContent(props.reference_id, 'post')
+      typeToShow.value = 'post'
       break
     }
 
@@ -215,6 +225,12 @@ h5 {
 .ui-icon.info-icon {
   -webkit-mask-image: url('@/assets/info.svg');
   mask-image: url('@/assets/info.svg');
+  background-color: var(--primary);
+}
+
+.ui-icon.post {
+  -webkit-mask-image: url('@/assets/post.svg');
+  mask-image: url('@/assets/post.svg');
   background-color: var(--primary);
 }
 

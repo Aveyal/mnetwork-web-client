@@ -7,6 +7,7 @@ import PostInterface from '@/components/PostInterface.vue'
 import ErrorMsg from '@/components/ErrorMsg.vue'
 import defaultPfp from '@/assets/default-profile-picture.svg'
 import bellSFX from '@/assets/bell.wav'
+import { submitAPI } from '@/utils/api.js'
 import { playAudio } from '@/utils/audio'
 import { useI18n } from 'vue-i18n'
 const { t } = useI18n()
@@ -50,7 +51,7 @@ async function fetchThreadDetails() {
       thread.value = data.thread
       thread.value.liked = data.liked
       community.value = data.community
-      isFollowing.value = Boolean(data.liked)
+      isFollowing.value = Boolean(data.followed)
       showError.value = false
       mainPostButton.value.disabled = data.thread.locked
       if (data.thread.locked)
@@ -215,8 +216,30 @@ async function handlePosted() {
   }
 }
 
+async function followThread() {
+  const response = await submitAPI('mnetwork/follow-thread', 'POST', 'include', {
+    id: threadId,
+  })
+  if (response.ok) {
+    isFollowing.value = true
+  }
+}
+
+async function unfollowThread() {
+  const response = await submitAPI('mnetwork/unfollow-thread', 'POST', 'include', {
+    id: threadId,
+  })
+  if (response.ok) {
+    isFollowing.value = false
+  }
+}
+
 function toggleFollow() {
-  isFollowing.value = !isFollowing.value
+  if (isFollowing.value) {
+    unfollowThread()
+  } else {
+    followThread()
+  }
 }
 
 function handlePfpError(event) {
