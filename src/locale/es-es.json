@@ -44,7 +44,8 @@
     "follow": "Seguir",
     "unfollow": "Dejar de seguir",
     "transfer_ownership": "Transferir propiedad",
-    "delete_community": "Eliminar comunidad"
+    "delete_community": "Eliminar comunidad",
+    "add_manager": "Añadir moderador"
   },
 
   "context_actions": {

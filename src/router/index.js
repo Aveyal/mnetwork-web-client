@@ -127,6 +127,12 @@ const router = createRouter({
       name: 'search',
       component: () => import('../views/searchView.vue'),
     },
+
+    {
+      path: '/:pathMatch(.*)*',
+      name: 'not-found',
+      component: () => import('../views/notFoundView.vue'),
+    },
   ],
 })
 

@@ -271,7 +271,7 @@ onUnmounted(() => {
   </div>
   <div class="description">
     <h5>{{ $t('subtitle.description') }}</h5>
-    <div v-html="renderContent(community?.description)"></div>
+    <div class="description-content" v-html="renderContent(community?.description)"></div>
   </div>
   <div class="view-options">
     <div class="sorting-control">
@@ -571,5 +571,9 @@ onUnmounted(() => {
   text-align: center;
   font-size: 14px;
   opacity: 0.6;
+}
+
+.description-content {
+  font-size: 0.9rem;
 }
 </style>

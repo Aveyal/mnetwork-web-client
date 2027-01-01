@@ -44,7 +44,8 @@
     "follow": "Follow",
     "unfollow": "Unfollow",
     "transfer_ownership": "Transfer ownership",
-    "delete_community": "Delete community"
+    "delete_community": "Delete community",
+    "add_manager": "Add manager"
   },
 
   "context_actions": {
