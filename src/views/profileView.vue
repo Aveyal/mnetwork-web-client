@@ -113,14 +113,14 @@ async function followUser() {
   const response = await submitAPI('mnetwork/follow-user', 'POST', 'include', {
     user: user.value.profile.username,
   })
-  if (response.ok) user.value.profile.following = true
+  if (response.ok) user.value.following = true
 }
 
 async function unfollowUser() {
   const response = await submitAPI('mnetwork/unfollow-user', 'POST', 'include', {
     user: user.value.profile.username,
   })
-  if (response.ok) user.value.profile.following = false
+  if (response.ok) user.value.following = false
 }
 
 function getComponentProps(item) {
@@ -242,7 +242,7 @@ watch(sentinelRef, (newVal) => {
     </div>
     <div class="profile-options">
       <button class="option-button icon-button"><div class="ui-icon add-friend"></div></button>
-      <button class="primary-button" v-if="!user?.profile.following" @click="followUser">
+      <button class="primary-button" v-if="!user?.following" @click="followUser">
         {{ $t('actions.follow') }}
       </button>
       <button class="secondary-button" v-else @click="unfollowUser">
