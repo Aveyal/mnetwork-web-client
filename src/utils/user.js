@@ -20,6 +20,7 @@ export const session = reactive({
   incoming_friend_requests: [],
   outgoing_friend_requests: [],
   notification_count: 0,
+  trust: 0, // 0: unverified (eg: new accounts), 1: verified email (eg: most accounts), 9: invited for moderation (eg: currently no one), 10: moderator (eg: ajs, aveyal, rd_lone_ops), 100: administrator (eg: maltion, exdash)
 })
 
 export function is_friend_online(user_id) {
@@ -139,6 +140,7 @@ export async function initializeSession(forceLogin = false) {
         session.username = responseData.userinfo.username?.toLowerCase()
         session.displayName = responseData.userinfo.displayName
         session.vip = responseData.userinfo.premium
+        session.trust = responseData.userinfo.trust
         session.profilePicture = await getProfilePicture(session.username)
       } else {
         session.loggedIn = false

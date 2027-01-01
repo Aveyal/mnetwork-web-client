@@ -78,7 +78,7 @@ const menuItems = computed(() => {
     session?.username &&
     props.authorUsername?.toLowerCase() === session.username?.toLowerCase()
 
-  if (isOwnThread) {
+  if (isOwnThread || session.trust >= 10) {
     items.push(
       { type: 'separator' },
       { label: 'Edit title', action: 'edit-title', icon: 'edit' },
